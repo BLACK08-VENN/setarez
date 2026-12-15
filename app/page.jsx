@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useId, useRef } from "react";
+import { useEffect, useState, useId } from "react";
 import SiteHeader from "./SiteHeader";
 import { openWhatsApp } from "../lib/whatsapp";
 
@@ -79,10 +79,7 @@ export default function Home() {
   const [finderArea, setFinderArea] = useState(20);
   const [finderSeats, setFinderSeats] = useState(6);
   const [equipmentExpanded, setEquipmentExpanded] = useState(false);
-  const [activeHero, setActiveHero] = useState(1);
-  const [heroDirection, setHeroDirection] = useState(1);
-  const heroTouchX = useRef(null);
-  const heroSwipedAt = useRef(0);
+  const [activeHero, setActiveHero] = useState(3);
   const [contactState, setContactState] = useState({ status: "idle", errors: null });
   const [selectedProducts, setSelectedProducts] = useState([]);
   const [basketOpen, setBasketOpen] = useState(false);
@@ -110,16 +107,6 @@ export default function Home() {
     setEquipmentExpanded(false);
   }, [finderUse, finderArea, finderSeats]);
 
-  useEffect(() => {
-    if (heroDirection === 0) return undefined;
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const constrained = window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 760px)").matches || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "");
-    if (constrained) return undefined;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === "visible") setActiveHero((current) => (current + heroDirection + heroSlides.length) % heroSlides.length);
-    }, 3500);
-    return () => window.clearInterval(timer);
-  }, [heroDirection]);
 
   function updateSelectedProducts(items) {
     setSelectedProducts(items);
@@ -149,51 +136,50 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader logoHref="#main" links={[{ href: "#solutions", label: "Solutions" }, { href: "/catalogue", label: "Catalogue" }, { href: "/catalogue#brands", label: "Brands" }, { href: "#finder", label: "Solution finder" }]} />
+      <SiteHeader logoHref="#main" links={[{ href: "#solutions", label: "Solutions" }, { href: "/catalogue", label: "Catalogue" }, { href: "/catalogue#brands", label: "Brands" }, { href: "#finder", label: "Solution finder" }, { href: "#contact", label: "Contact" }]} />
 
-      <main id="main">
-        <section className="hero-showcase" aria-label="Featured technology experiences">
-          <div className="hero-carousel" onPointerMove={(event) => {
-            if (event.pointerType !== "mouse") return;
-            const bounds = event.currentTarget.getBoundingClientRect();
-            const ratio = (event.clientX - bounds.left) / bounds.width;
-            setHeroDirection(ratio < .4 ? -1 : ratio > .6 ? 1 : 0);
-          }} onPointerLeave={() => setHeroDirection(1)} onTouchStart={(event) => { heroTouchX.current = event.touches[0].clientX; }} onTouchEnd={(event) => {
-            if (heroTouchX.current === null) return;
-            const delta = event.changedTouches[0].clientX - heroTouchX.current;
-            heroTouchX.current = null;
-            if (Math.abs(delta) < 45) return;
-            heroSwipedAt.current = Date.now();
-            setActiveHero((current) => (current + (delta < 0 ? 1 : -1) + heroSlides.length) % heroSlides.length);
-            setHeroDirection(0);
-          }}>
-            <div className="hero-cinematic">
-              <div className="hero-flip-deck" aria-label="Featured solution slides">{heroSlides.map((slide, index) => {
-                let offset = (index - activeHero + heroSlides.length) % heroSlides.length;
-                if (offset > heroSlides.length / 2) offset -= heroSlides.length;
-                const distance = Math.abs(offset);
-                return <button type="button" className={offset === 0 ? "active" : ""} data-offset={offset} key={slide.title} onFocus={() => { setActiveHero(index); setHeroDirection(0); }} onClick={() => { if (Date.now() - heroSwipedAt.current < 450) return; setActiveHero(offset === 0 ? (index + 1) % heroSlides.length : index); setHeroDirection(0); }} aria-label={offset === 0 ? `Next slide after ${slide.label}` : `Show ${slide.label}`} aria-pressed={offset === 0} style={{ "--card-y": "0px", "--card-rotate": "0deg", "--card-scale": offset === 0 ? 1 : .92, "--card-opacity": distance > 3 ? 0 : Math.max(.34, 1 - distance * .18), "--card-z": 20 - distance, pointerEvents: distance > 3 ? "none" : "auto" }}>
-                  {distance <= 2 && <Image src={slide.image} alt={slide.alt} fill sizes="(max-width: 760px) 72vw, 42vw" quality={68} priority={index === 1} />}
-                  <div className="hero-card-label">{slide.label}</div>
-                </button>;
-              })}</div>
+      <main id="main" className="premium-home">
+        <section className="premium-hero" aria-label="Featured technology experiences">
+          <div className="premium-hero-stage">
+            <div className="premium-hero-image" key={heroSlides[activeHero].image}>
+              <Image src={heroSlides[activeHero].image} alt={heroSlides[activeHero].alt} fill sizes="100vw" priority={activeHero === 3} />
             </div>
-          </div>
-          <div className="hero-showcase-main compact-delivery">
-            <div className="hero-copy">
-              <p className="eyebrow">WHAT WE DELIVER</p>
-              <h1>Smarter spaces, built around you.</h1>
-              <p className="hero-subcopy">Professional AV solutions for classrooms, meeting rooms and digital environments across East Africa.</p>
-              <div className="hero-actions">
-                <a className="button primary" href="#finder">Find your solution</a>
-                <a className="button secondary" href="#contact">Book a site survey</a>
+            <div className="premium-hero-content">
+              <p className="premium-kicker">SETAREZ TECHNOLOGIES / EAST AFRICA</p>
+              <h1>Technology that <span>connects.</span></h1>
+              <p>Intelligent classrooms, connected workplaces and powerful visual experiences. Designed, installed and supported by one technology partner.</p>
+              <div className="premium-actions">
+                <a className="premium-action" href="#solutions">Explore solutions <span aria-hidden="true">↗</span></a>
+                <a className="premium-action outline" href="#contact">Book a site survey <span aria-hidden="true">↗</span></a>
               </div>
             </div>
+            <div className="premium-hero-control">
+              <span aria-live="polite">{String(activeHero + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")} · {heroSlides[activeHero].label}</span>
+              <button type="button" aria-label="Previous technology experience" onClick={() => setActiveHero(current => (current - 1 + heroSlides.length) % heroSlides.length)}>←</button>
+              <button type="button" aria-label="Next technology experience" onClick={() => setActiveHero(current => (current + 1) % heroSlides.length)}>→</button>
+            </div>
           </div>
+          <div className="premium-hero-tabs" aria-label="Explore by solution">
+            {[[0, "Interactive learning"], [3, "Workplace collaboration"], [4, "Visual communication"], [7, "Integration & support"]].map(([index, title], i) =>
+              <button type="button" key={index} aria-pressed={[0,0,0,3,4,4,0,7][activeHero] === index} onClick={() => setActiveHero(index)}><span>0{i + 1}</span>{title}</button>
+            )}
+          </div>
+        </section>
+        <section className="premium-partners" aria-label="Technology partners">
+          <div><p>TECHNOLOGY PARTNERS</p><strong>Global technology. Local expertise.</strong></div>
+          <div className="partner-grid">{partnerBrands.map(partner => <a className="partner-pill" href={partner.href} aria-label={`View the ${partner.name} product catalogue`} key={partner.name}><Image src={partner.logo} alt={`${partner.name} logo`} width={120} height={36} /><span>Explore <b>↗</b></span></a>)}</div>
+        </section>
+
+        <section className="solutions" id="solutions" aria-labelledby="solutions-title">
+          <div className="section-head"><p>WHAT WE DO</p><h2 id="solutions-title">Intelligent technology.<br /><em>Real-world impact.</em></h2></div>
+          <div className="capability-list">{capabilities.map((capability) => <article className="capability" key={capability.tag}>
+            <div className="capability-image"><Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 760px) 100vw, 48vw" /></div>
+            <div className="capability-copy"><span>{capability.tag}</span><h3>{capability.title}</h3><p>{capability.description}</p></div>
+          </article>)}</div>
         </section>
 
         <section className="finder" id="finder" aria-labelledby="finder-title">
-          <div className="finder-head"><p>SOLUTION FINDER</p><h2 id="finder-title">Not sure what<br /><em>your room needs?</em></h2><p>Enter the room’s approximate floor area and capacity. We’ll suggest a practical starting system for education or video conferencing.</p></div>
+          <div className="finder-head"><p>SOLUTION FINDER</p><h2 id="finder-title">Design your<br /><em>ideal space.</em></h2><p>Enter the room’s approximate floor area and capacity. We’ll suggest a practical starting system for education or video conferencing.</p></div>
           <div className="finder-tool">
             <form className="finder-form" onSubmit={(event) => event.preventDefault()}>
               <fieldset><legend>ROOM PURPOSE</legend><div className="finder-options"><button type="button" className={finderUse === "conferencing" ? "active" : ""} aria-pressed={finderUse === "conferencing"} onClick={() => setFinderUse("conferencing")}>Video conferencing</button><button type="button" className={finderUse === "education" ? "active" : ""} aria-pressed={finderUse === "education"} onClick={() => setFinderUse("education")}>Education</button></div></fieldset>
@@ -211,18 +197,7 @@ export default function Home() {
               <div className="finder-note"><strong>Planning guidance, not a final specification.</strong><p>Room shape, viewing distance, acoustics, lighting, platform licences, network and mounting must be confirmed through a Setarez site survey.</p><a href="#contact">Request a room assessment ↗</a></div>
             </div>
           </div>
-          <div className="partner-strip partner-strip-finder" aria-label="Technology partners">
-            <div className="partner-strip-head"><p className="partner-label">TECHNOLOGY PARTNERS</p><p>Globally trusted platforms.<br />Locally designed and supported.</p></div>
-            <div className="partner-grid">{partnerBrands.map((partner) => <a className="partner-pill" href={partner.href} aria-label={`View the ${partner.name} product catalogue`} title={`Explore ${partner.name} products`} key={partner.name}><Image src={partner.logo} alt={`${partner.name} logo`} width={120} height={36} /><span>{partner.name} <b>↗</b></span></a>)}</div>
-          </div>
-        </section>
 
-        <section className="solutions" id="solutions" aria-labelledby="solutions-title">
-          <div className="section-head"><p>WHAT WE DO</p><h2 id="solutions-title">Four capabilities.<br /><em>One integrated partner.</em></h2></div>
-          <div className="capability-list">{capabilities.map((capability) => <article className="capability" key={capability.tag}>
-            <div className="capability-image"><Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 760px) 100vw, 48vw" /></div>
-            <div className="capability-copy"><span>{capability.tag}</span><h3>{capability.title}</h3><p>{capability.description}</p></div>
-          </article>)}</div>
         </section>
 
         <section className="audience-proof" id="sectors" aria-labelledby="audience-proof-title">
