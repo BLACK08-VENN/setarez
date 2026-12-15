@@ -75,7 +75,7 @@ export default function Catalogue() {
         <div className="catalogue-brand-gallery-head"><p>OUR TECHNOLOGY PARTNERS</p><h2>Trusted brands.<br /><em>Expertly integrated.</em></h2><p>Explore professional platforms selected for performance, reliability and long-term support.</p></div>
         <div className="catalogue-brand-selector">{brands.map((brand) => <a href={`/catalogue/${brand.id}`} key={brand.id}>
           <div className="catalogue-selector-image catalogue-selector-logo"><Image src={brand.logo} alt={`${brand.name} logo`} width={260} height={90} /></div>
-          <div><span>{brand.products.length} PRODUCTS / {brand.name.toUpperCase()}</span><p>{brand.strapline}</p><strong><span>View {brand.products.length} products</span><i>→</i></strong></div>
+          <div><span>{brand.name}</span><p>{brand.strapline}</p><strong><span>Explore products</span><i>→</i></strong></div>
         </a>)}</div>
       </section>
       <section className="catalogue-cta"><p>NEED HELP CHOOSING?</p><h2>Tell us about your room.<br /><em>We’ll specify the system.</em></h2><a className="button primary" href="/#contact">Talk to our team</a></section>
