@@ -154,14 +154,14 @@ export default function Home() {
               </div>
             </div>
             <div className="premium-hero-control">
-              <span aria-live="polite">{String(activeHero + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")} · {heroSlides[activeHero].label}</span>
+              <span aria-live="polite">{heroSlides[activeHero].label}</span>
               <button type="button" aria-label="Previous technology experience" onClick={() => setActiveHero(current => (current - 1 + heroSlides.length) % heroSlides.length)}>←</button>
               <button type="button" aria-label="Next technology experience" onClick={() => setActiveHero(current => (current + 1) % heroSlides.length)}>→</button>
             </div>
           </div>
           <div className="premium-hero-tabs" aria-label="Explore by solution">
-            {[[0, "Interactive learning"], [3, "Workplace collaboration"], [4, "Visual communication"], [7, "Integration & support"]].map(([index, title], i) =>
-              <button type="button" key={index} aria-pressed={[0,0,0,3,4,4,0,7][activeHero] === index} onClick={() => setActiveHero(index)}><span>0{i + 1}</span>{title}</button>
+            {[[0, "Interactive learning"], [3, "Workplace collaboration"], [4, "Visual communication"], [7, "Integration & support"]].map(([index, title]) =>
+              <button type="button" key={index} aria-pressed={[0,0,0,3,4,4,0,7][activeHero] === index} onClick={() => setActiveHero(index)}>{title}</button>
             )}
           </div>
         </section>
@@ -173,8 +173,8 @@ export default function Home() {
         <section className="solutions" id="solutions" aria-labelledby="solutions-title">
           <div className="section-head"><p>WHAT WE DO</p><h2 id="solutions-title">Technology built around<br /><em>the way you work.</em></h2></div>
           <div className="capability-list">{capabilities.map((capability, index) => <article className="capability" key={capability.tag}>
-            <div className="capability-image"><Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 760px) 100vw, 48vw" /></div>
-            <div className="capability-copy"><span>0{index + 1} / {capability.tag}</span><h3>{capability.title}</h3><p>{capability.description}</p><a className="executive-solution-link" href={["/catalogue/teachmint", "/catalogue/logitech", "/catalogue/absen", "#contact"][index]}>{["Explore education technology", "Explore conferencing technology", "Explore display technology", "Discuss your project"][index]} <span aria-hidden="true">↗</span></a></div>
+            <div className="capability-image"><Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 760px) 100px, 180px" /></div>
+            <div className="capability-copy"><h3>{capability.title}</h3><p>{capability.description}</p><a className="executive-solution-link" href={["/catalogue/teachmint", "/catalogue/logitech", "/catalogue/absen", "#contact"][index]}>{["Explore education technology", "Explore conferencing technology", "Explore display technology", "Discuss your project"][index]} <span aria-hidden="true">↗</span></a></div>
           </article>)}</div>
         </section>
 
