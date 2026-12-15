@@ -145,12 +145,12 @@ export default function Home() {
               <Image src={heroSlides[activeHero].image} alt={heroSlides[activeHero].alt} fill sizes="100vw" priority={activeHero === 3} />
             </div>
             <div className="premium-hero-content">
-              <p className="premium-kicker">SETAREZ TECHNOLOGIES / EAST AFRICA</p>
-              <h1>Technology that <span>connects.</span></h1>
-              <p>Intelligent classrooms, connected workplaces and powerful visual experiences. Designed, installed and supported by one technology partner.</p>
+              <p className="premium-kicker">INTEGRATED AUDIOVISUAL SOLUTIONS</p>
+              <h1>Exceptional spaces. <span>Intelligent technology.</span></h1>
+              <p>From the boardroom to the classroom, we design and deliver integrated technology for organisations across East Africa.</p>
               <div className="premium-actions">
                 <a className="premium-action" href="#solutions">Explore solutions <span aria-hidden="true">↗</span></a>
-                <a className="premium-action outline" href="#contact">Book a site survey <span aria-hidden="true">↗</span></a>
+                <a className="premium-action outline" href="#contact">Speak to our team <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div className="premium-hero-control">
@@ -166,20 +166,22 @@ export default function Home() {
           </div>
         </section>
         <section className="premium-partners" aria-label="Technology partners">
-          <div><p>TECHNOLOGY PARTNERS</p><strong>Global technology. Local expertise.</strong></div>
-          <div className="partner-grid">{partnerBrands.map(partner => <a className="partner-pill" href={partner.href} aria-label={`View the ${partner.name} product catalogue`} key={partner.name}><Image src={partner.logo} alt={`${partner.name} logo`} width={120} height={36} /><span>Explore <b>↗</b></span></a>)}</div>
+          <div><p>GLOBAL BRANDS</p><strong>Technology partners</strong></div>
+          <div className="partner-grid">{partnerBrands.map(partner => <a className="partner-pill" href={partner.href} aria-label={`View the ${partner.name} product catalogue`} key={partner.name}><Image src={partner.logo} alt={`${partner.name} logo`} width={120} height={36} /><span>View catalogue <b>↗</b></span></a>)}</div>
         </section>
 
         <section className="solutions" id="solutions" aria-labelledby="solutions-title">
-          <div className="section-head"><p>WHAT WE DO</p><h2 id="solutions-title">Intelligent technology.<br /><em>Real-world impact.</em></h2></div>
-          <div className="capability-list">{capabilities.map((capability) => <article className="capability" key={capability.tag}>
+          <div className="section-head"><p>WHAT WE DO</p><h2 id="solutions-title">Technology built around<br /><em>the way you work.</em></h2></div>
+          <div className="capability-list">{capabilities.map((capability, index) => <article className="capability" key={capability.tag}>
             <div className="capability-image"><Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 760px) 100vw, 48vw" /></div>
-            <div className="capability-copy"><span>{capability.tag}</span><h3>{capability.title}</h3><p>{capability.description}</p></div>
+            <div className="capability-copy"><span>0{index + 1} / {capability.tag}</span><h3>{capability.title}</h3><p>{capability.description}</p><a className="executive-solution-link" href={["/catalogue/teachmint", "/catalogue/logitech", "/catalogue/absen", "#contact"][index]}>{["Explore education technology", "Explore conferencing technology", "Explore display technology", "Discuss your project"][index]} <span aria-hidden="true">↗</span></a></div>
           </article>)}</div>
         </section>
 
+        <section className="executive-intro" aria-labelledby="executive-intro-title"><p>THE SETAREZ APPROACH</p><div><h2 id="executive-intro-title">One technology partner. From concept to completion.</h2><p>We bring together solution design, equipment selection, professional installation, training and ongoing support, so your technology works as a complete system.</p></div></section>
+
         <section className="finder" id="finder" aria-labelledby="finder-title">
-          <div className="finder-head"><p>SOLUTION FINDER</p><h2 id="finder-title">Design your<br /><em>ideal space.</em></h2><p>Enter the room’s approximate floor area and capacity. We’ll suggest a practical starting system for education or video conferencing.</p></div>
+          <div className="finder-head"><p>SOLUTION FINDER</p><h2 id="finder-title">Plan your<br /><em>next technology project.</em></h2><p>Enter the room’s approximate floor area and capacity. We’ll suggest a practical starting system for education or video conferencing.</p></div>
           <div className="finder-tool">
             <form className="finder-form" onSubmit={(event) => event.preventDefault()}>
               <fieldset><legend>ROOM PURPOSE</legend><div className="finder-options"><button type="button" className={finderUse === "conferencing" ? "active" : ""} aria-pressed={finderUse === "conferencing"} onClick={() => setFinderUse("conferencing")}>Video conferencing</button><button type="button" className={finderUse === "education" ? "active" : ""} aria-pressed={finderUse === "education"} onClick={() => setFinderUse("education")}>Education</button></div></fieldset>
@@ -201,7 +203,7 @@ export default function Home() {
         </section>
 
         <section className="audience-proof" id="sectors" aria-labelledby="audience-proof-title">
-          <div className="audience-proof-head"><p className="eyebrow">WHO WE SERVE / WHY SETAREZ</p><h2 id="audience-proof-title">Built for your environment.<br /><em>Backed for the long term.</em></h2></div>
+          <div className="audience-proof-head"><p className="eyebrow">WHO WE SERVE / WHY SETAREZ</p><h2 id="audience-proof-title">Built for your organisation.<br /><em>Supported for the long term.</em></h2></div>
           <div className="audience-proof-grid">
             <div className="audience-list"><span>ENVIRONMENTS</span><div>{["Schools & universities", "Corporate organisations", "Government & parastatals", "NGOs & development partners", "Hotels & conference centres", "Retail & commercial spaces", "Healthcare facilities", "Architects & consultants"].map((sector) => <p key={sector}>{sector}</p>)}</div><strong>From one room to a multi-site rollout.</strong></div>
             <div className="proof-list"><span>THE SETAREZ DIFFERENCE</span><div>{reasons.map(([title, copy]) => <article className="proof-badge" key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div></div>
@@ -209,7 +211,7 @@ export default function Home() {
         </section>
 
         <section className="contact" id="contact" aria-labelledby="contact-title">
-          <p>START A CONVERSATION</p><h2 id="contact-title">Let’s build a<br />smarter space.</h2>
+          <p>START A CONVERSATION</p><h2 id="contact-title">Discuss your<br />next project.</h2>
           <form onSubmit={(event) => {
             event.preventDefault();
             const form = event.currentTarget;
