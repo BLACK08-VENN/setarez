@@ -1020,3 +1020,14 @@ body:has(.premium-home) .brand-logo-header{width:58px}
  body:has(.premium-home) header{padding:0 16px}
 }
 @media(prefers-reduced-motion:reduce){.premium-hero-image{animation:none}.premium-action,.premium-home .capability-image img{transition:none}}
+
+/* Keep the dark consultation panel legible in both saved themes. */
+html[data-theme="light"] .premium-home .contact{background:#142239;color:#f3f5fa}
+html[data-theme="light"] .premium-home .contact input,html[data-theme="light"] .premium-home .contact textarea{background:#ffffff0d;color:#fff;border-color:#ffffff50}
+html[data-theme="light"] .premium-home .contact form button{background:#fff;color:#142239;border:0}
+html[data-theme="light"] .premium-home .contact form button:hover{background:#e8ddff;color:#142239}
+html[data-theme="light"] .premium-home .contact-form-status.success{color:#93edbb}
+html[data-theme="light"] .premium-home .contact-form-status.error{color:#ffb6b6}
+html[data-theme="light"] .premium-home .finder{background:var(--home-bg)}
+html[data-theme="light"] .premium-home .finder-form{background:var(--home-bg)}
+html[data-theme="light"] .premium-home .finder-note{background:var(--home-bg);border-color:var(--home-line)}
